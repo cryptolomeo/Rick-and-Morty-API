@@ -19,7 +19,106 @@
 
 <body>
   <div id="app">
-    
+    <div class="container">
+      <div class="explorer">
+
+        <!-- Barra superior de la ventana -->
+        <header class="explorer__header">
+          <div class="explorer__window-controls" aria-hidden="true">
+            <span class="explorer__control explorer__control--close"></span>
+            <span class="explorer__control explorer__control--minimize"></span>
+            <span class="explorer__control explorer__control--maximize"></span>
+          </div>
+
+          <p class="explorer__window-title">
+            Rick and Morty Explorer
+          </p>
+
+          <div class="explorer__header-spacer" aria-hidden="true"></div>
+        </header>
+
+        <!-- Barra de dirección ficticia -->
+        <div class="explorer__toolbar">
+          <span class="explorer__toolbar-icon" aria-hidden="true">
+            ↻
+          </span>
+
+          <div class="explorer__address">
+            <span class="explorer__address-label">
+              MULTIVERSE
+            </span>
+
+            <span class="explorer__address-url">
+              rick-and-morty-explorer.app
+            </span>
+          </div>
+        </div>
+
+        <!-- Navegación entre las secciones -->
+        <nav class="explorer__navigation" aria-label="Secciones principales">
+          <button
+            class="explorer__tab explorer__tab--active"
+            type="button"
+            data-section="characters"
+            aria-pressed="true"
+          >
+            Personajes
+          </button>
+
+          <button
+            class="explorer__tab"
+            type="button"
+            data-section="locations"
+            aria-pressed="false"
+          >
+            Ubicaciones
+          </button>
+
+          <button
+            class="explorer__tab"
+            type="button"
+            data-section="episodes"
+            aria-pressed="false"
+          >
+            Episodios
+          </button>
+        </nav>
+
+        <!-- Contenido dinámico -->
+        <main class="explorer__content" id="content">
+          <section class="explorer__welcome">
+            <p class="explorer__eyebrow">
+              EXPLORADOR DEL MULTIVERSO
+            </p>
+
+            <h1 class="explorer__title">
+              El universo está lleno de posibilidades.
+            </h1>
+
+            <p class="explorer__description">
+              Explora personajes, descubre dimensiones
+              y recorre las aventuras del multiverso.
+            </p>
+
+            <p class="explorer__status" role="status">
+              Preparado para iniciar la exploración.
+            </p>
+          </section>
+        </main>
+
+        <!-- Pie de la ventana -->
+        <footer class="explorer__footer">
+          <p class="explorer__footer-text">
+            RICK AND MORTY EXPLORER
+          </p>
+
+          <p class="explorer__footer-status">
+            Conectando universos...
+          </p>
+        </footer>
+
+      </div>
+    </div>
   </div>
 
   <script type="module" src="/src/main.js"></script>
