@@ -1,0 +1,10 @@
+.explorer{
+
+  &__content {
+    min-height: 30rem;
+    padding: 2rem;
+    background: var(--content-bg);
+    margin-top: 1rem;
+    color: var(--text-dark);
+  }
+}
