@@ -1,0 +1,56 @@
+// @use "variables" as *;
+
+// --- Mapas de tema ---
+$theme-light: (
+  bg:        $color-off-white,
+  accent:    $color-endo,
+  accent-2:  $color-calla-green,
+  text:      $color-brown-dark,
+  text-dark: $color-brown-dark,
+  card-bg:   $color-peach,
+  btn-bg:    $color-endo,
+  btn-text:  $color-white,
+  success:   $color-green,
+  badge:     $color-pink,
+);
+
+$theme-dark: (
+  bg:        $color-tardis-blue,
+  accent:    $color-kiwi-green,
+  accent-2:  $color-texas,
+  text:      $color-mystery,
+  text-dark: $color-brown-dark,
+  card-bg:   $color-peach,
+  btn-bg:    $color-kiwi-green,
+  btn-text:  $color-tardis-blue,
+  success:   $color-green,
+  badge:     $color-pink,
+);
+
+// --- Tema predeterminado ---
+:root {
+  color-scheme: dark; // Le indica al navegador que la página utiliza un esquema oscuro para que se adapten sus elementos nativos.
+
+  @each $name, $value in $theme-dark {
+    // Genera propiedades css personalizadas
+    --#{$name}: #{$value}; // Genera css equivalente a: "--bg: #043c6e";
+  }
+}
+
+// --- Tema claro opcional ---
+[data-theme="light"] {
+  color-scheme: light; // Le indica al navegador que la página utiliza un esquema claro para sus elementos nativos
+
+  @each $name, $value in $theme-light {
+    --#{$name}: #{$value};
+  }
+}
+
+// ---------------------- //
+// --- FUNCIONAMIENTO --- //
+// ---------------------- //
+// 1. data-theme="dark" está en <html>.
+// 2. CSS define las variables del tema oscuro en ese elemento.
+// 3. Los elementos descendientes heradan las variables. Pueden utilizar esas variables con var(--bg), var(--text), etc.
+// 4. Al pulsar el botón, JavaScript cambia el atributo de <html> a data-theme="light".
+//5. CSS aplica las variables del tema claro y los componentes que las utilizan actualizan sus colores. Y si se vuelve a pulsar el boton vuelve a data-theme="dark"
