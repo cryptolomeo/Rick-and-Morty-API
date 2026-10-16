@@ -9,12 +9,4 @@ export default defineConfig({
   build: {
     outDir: 'dist'
   },
-  css: {
-    preprocessorOptions: {
-      scss: {
-        // variables globales disponibles en todos los .scss
-        additionalData: `@use "/src/sass/abstracts/_variables.scss" as *;`
-      }
-    }
-  }
 });
