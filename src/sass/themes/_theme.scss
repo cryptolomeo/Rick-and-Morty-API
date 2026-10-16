@@ -2,30 +2,48 @@
 
 // --- Mapas de tema ---
 $theme-light: (
-  bg:        $color-off-white,
-  accent:    $color-endo,
-  accent-2:  $color-calla-green,
-  text:      $color-brown-dark,
-  text-dark: $color-brown-dark,
-  card-bg:   $color-peach,
-  btn-bg:    $color-endo,
-  btn-text:  $color-white,
-  success:   $color-green,
-  badge:     $color-pink,
+  bg:         $color-off-white,
+  content-bg: $color-brown-dark,
+  accent:     $color-endo,
+  accent-2:   $color-calla-green,
+  text:       $color-brown-dark,
+  text-dark:  $color-mystery, // antes $color-brown-dark
+  card-bg:    $color-peach,
+  btn-bg:     $color-endo,
+  btn-text:   $color-white,
+  success:    $color-green,
+  badge:      $color-pink,
 );
 
 $theme-dark: (
-  bg:        $color-tardis-blue,
-  accent:    $color-kiwi-green,
-  accent-2:  $color-texas,
-  text:      $color-mystery,
-  text-dark: $color-brown-dark,
-  card-bg:   $color-peach,
-  btn-bg:    $color-kiwi-green,
-  btn-text:  $color-tardis-blue,
-  success:   $color-green,
-  badge:     $color-pink,
+  bg:         $color-tardis-blue,
+  content-bg: $color-mystery,
+  accent:     $color-kiwi-green,
+  accent-2:   $color-texas,
+  text:       $color-mystery,
+  text-dark:  $color-brown-dark,
+  card-bg:    $color-peach,
+  btn-bg:     $color-kiwi-green,
+  btn-text:   $color-tardis-blue,
+  success:    $color-green,
+  badge:      $color-pink,
 );
+
+// --------------- //
+// --- LEYENDA --- //
+// --------------- //
+// bg           → fondo general de la vista
+// content-bg   → fondo general del contenido donde se muestran las cards
+// text         → texto normal sobre bg
+// accent       → acento principal (enlaces, focus)
+// accent-2     → acento secundario (decoración, hover)
+// card-bg      → fondo de tarjetas destacadas
+// text-dark    → texto oscuro sobre card-bg
+// btn-bg       → fondo del botón principal
+// btn-text     → texto del botón (contraste)
+// success      → estado positivo / éxito
+// badge        → fondo de badges y etiquetas
+// -----------  ------------------------------------- //
 
 // --- Tema predeterminado ---
 :root {
