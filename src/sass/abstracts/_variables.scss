@@ -6,9 +6,13 @@
 /// @type List
 $font-primary: 'Space Grotesk', sans-serif !default;
 
-/// Code (monospace) font family
+/// Monospace font family
 /// @type List
 $font-mono: 'IBM Plex Mono', monospace !default;
+
+/// Console (monospace) font family
+/// @type List
+$font-code: "Victor Mono", monospace !default;
 
 
 // --- Paleta principal ---
