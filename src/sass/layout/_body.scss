@@ -1,1 +1,11 @@
-@use '../abstracts/mixins' as *;
+@use '../abstracts/variables' as *;
+
+body {
+  font-family: $font-primary;
+  color: var(--text)
+}
+
+.explorer__address,
+.explorer__footer-status {
+  font-family: $font-mono;
+}
