@@ -1,3 +1,65 @@
 // -----------------------------------------------------------------------------
 // This file contains all styles related to the header of the site/application.
 // -----------------------------------------------------------------------------
+
+.explorer {
+
+  &__header {
+    display: flex;
+    flex-direction: row;
+    // gap: 10px;
+    position: relative;
+    justify-content: space-between;
+    padding: 0 1rem;
+  }
+
+  &__window-controls,
+  &__header-spacer {
+    width: 70px;
+    padding: 0 .5rem;
+  }
+
+  &__window-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  &__window-controls span {
+    width: .8rem;
+    height: .8rem;
+    border-radius: 999px;
+  }
+
+  &__window-controls span:nth-child(1) {
+    background-color: red;
+  }
+
+  &__window-controls span:nth-child(2) {
+    background-color: yellow;
+  }
+
+  &__window-controls span:nth-child(3) {
+    background-color: green;
+  }
+
+
+  &__window-title {
+    margin: 0;
+
+    @media (max-width: 320px) {
+      & {
+        font-size: 0.75rem;
+      }
+    }
+  }
+
+  &__header-spacer {
+    @media (max-width: 370px) {
+      & {
+        width: 25px;
+      }
+    }
+  }
+}
