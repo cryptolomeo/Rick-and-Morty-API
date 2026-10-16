@@ -13,12 +13,12 @@
 // 3. Layout-related sections
 @use 'layout/body';
 @use 'layout/container';
-@use 'layout/footer';
+@use 'layout/explorer-footer';
+@use 'layout/explorer-header';
+@use 'layout/explorer-toolbar';
+@use 'layout/explorer';
 @use 'layout/forms';
 @use 'layout/grid';
-@use 'layout/header';
-@use 'layout/navbar';
-@use 'layout/sidebar';
 @use 'layout/main';
 
 
