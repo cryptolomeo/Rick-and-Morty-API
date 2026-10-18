@@ -27,7 +27,6 @@
   }
 
   &__footer-status {
-    // margin-top: auto;
     margin-bottom: 0;
     padding-bottom: 0;
     display: flex;
@@ -52,7 +51,7 @@
   }
 
   &__footer-top {
-    border-bottom: 1px solid black;
+    border-bottom: 1px solid var(--accent-2);
   }
 }
 
