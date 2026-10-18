@@ -1,10 +1,10 @@
 .explorer{
 
   &__content {
+    display:flex;
     min-height: 30rem;
-    padding: 1rem;
-    background: var(--content-bg);
+    background: black;
     margin-top: .5rem;
-    color: var(--text-dark);
+    padding: 0 16px;
   }
 }
