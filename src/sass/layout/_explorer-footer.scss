@@ -56,3 +56,27 @@
   }
 }
 
+@media (min-width: 500px) {
+  .explorer {
+    &__footer-status-message,
+    &__footer-data {
+      display: block;
+    }
+
+    &__footer-status-message-mobile,
+    &__footer-info-mobile,
+    &__footer-data-mobile {
+      display: none;
+    }
+
+  }
+}
+
+@media (min-width: $bp-tablet) {
+  .explorer {
+    &__footer {
+      margin: .3rem .5rem;
+      font-size: 1rem;
+    }
+  }
+}
