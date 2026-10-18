@@ -156,12 +156,17 @@
       stroke: var(--accent);
       stroke-width: 1.2;
     }
+
+    &__footer {
+      margin-right: 1.1rem;
+    }
   }
 }
 
 @media (min-width:$bp-tablet-horizontal) {
   .console {
     font-size: 1rem;
+
     &__main {
       flex-direction: row;
     }
@@ -179,7 +184,9 @@
     }
 
     &__footer {
-      justify-content: start;
+      position: relative;
+      left: 150%;
+      translate: calc(-50%);
     }
   }
 
