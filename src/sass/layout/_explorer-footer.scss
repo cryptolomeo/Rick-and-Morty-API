@@ -1,3 +1,58 @@
 // -----------------------------------------------------------------------------
 // This file contains all styles related to the footer of the site/application.
 // -----------------------------------------------------------------------------
+@use '../abstracts/variables' as *;
+
+.explorer {
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    // text-align: center;
+    font-size: .75em;
+    padding: 0 2rem;
+
+  }
+
+  &__footer-top,
+  &__footer-bottom {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    & p {
+      margin: .3rem .5rem;
+    }
+  }
+
+  &__footer-status {
+    // margin-top: auto;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: end;
+  }
+
+  &__footer-status-indicator {
+    display: block;
+    width: .6rem;
+    height: .6rem;
+    border-radius: 999px;
+    //background-color: red;
+    background-color: var(--accent);
+    margin-right: .1rem;
+  }
+
+  &__footer-status-message,
+  &__footer-data {
+    display: none;
+  }
+
+  &__footer-top {
+    border-bottom: 1px solid black;
+  }
+}
+
