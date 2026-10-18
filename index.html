@@ -92,11 +92,33 @@
         <main class="explorer__content" id="content">
           <section class="console">
             <div class="console__header">
-              <span class="console__symbol">>_</span>
+              <div class="console__logo">
+                <span class="console__symbol">>_</span>
 
-              <p class="console__name-title">
-                MULTIVERSE TERMINAL v1.0
-              </p>
+                <p class="console__name-title">
+                  MULTIVERSE TERMINAL v1.0
+                </p>
+              </div>
+
+              <div class="console__controls" aria-hidden="true">
+                <!-- Minimizar -->
+                <span class="console__btn">
+                  <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/></svg>
+                </span>
+
+                <!-- Maximizar -->
+                <span class="console__btn">
+                  <svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg>
+                </span>
+
+                <!-- Cerrar -->
+                <span class="console__btn">
+                  <svg viewBox="0 0 12 12">
+                    <line x1="3" y1="3" x2="9" y2="9"/>
+                    <line x1="9" y1="3" x2="3" y2="9"/>
+                  </svg>
+                </span>
+              </div>
             </div>
 
             <div class="console__main">
