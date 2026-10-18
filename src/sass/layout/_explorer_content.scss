@@ -19,3 +19,12 @@
     }
   }
 }
+
+@media (min-width: $bp-tablet-horizontal) {
+  .explorer {
+
+    &__content {
+      padding: 0 45px;
+    }
+  }
+}
