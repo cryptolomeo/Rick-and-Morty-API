@@ -94,3 +94,19 @@
 
 }
 
+// Hint de la consola: alterna el texto según el tipo de dispositivo.
+// Usamos (hover: none) + (pointer: coarse) en vez de max-width para detectar
+// dispositivos táctiles reales (móvil/tablet), no ventanas estrechas.
+.instruction--touch-device {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .instruction--desktop {
+    display: none;
+  }
+
+  .instruction--touch-device  {
+    display: inline;
+  }
+}
