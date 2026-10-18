@@ -7,7 +7,6 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  // max-width: 500px;
   position: relative;
 
   &__header {
@@ -66,18 +65,14 @@
     flex-direction: column;
   }
 
-  &__body {
-    * {
-      margin: .4rem 0;
-      // max-width: 700px;
-    }
+  &__sistem-check {
+    margin: .4rem 0;
   }
 
   &__title {
     margin:1rem 0;
     color: var(--accent-2);
     font-size: 1.8rem;
-    // font-weight: 900;
   }
 
   &__description {
@@ -89,7 +84,7 @@
   &__footer {
     margin-top: auto;
     margin-bottom: 0;
-    padding-top: 1rem;
+    padding-top: 3rem;
     padding-bottom: 0;
     display: flex;
     flex-direction: row;
@@ -108,7 +103,7 @@
   }
 
 }
-
+// --- Funcionamiento --- //
 // Hint de la consola: alterna el texto según el tipo de dispositivo.
 // Usamos (hover: none) + (pointer: coarse) en vez de max-width para detectar
 // dispositivos táctiles reales (móvil/tablet), no ventanas estrechas.
@@ -153,15 +148,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #bbb;
-      pointer-events: none;   // no interactivo
     }
 
     &__btn svg {
       width: 12px;
       height: 12px;
       stroke: var(--accent);
-      fill: none;
       stroke-width: 1.2;
     }
   }
@@ -192,8 +184,9 @@
   }
 
   .decoration {
-    width: 50%;
     display: block;
+    width: 50%;
+    max-width: 100%;
     overflow: hidden;
     color: var(--accent);
     font-size: .6rem;
