@@ -2,11 +2,14 @@
 
   &__navigation {
     margin-top: 1rem;
-    // border-bottom: 1px solid black;
-    padding: 0 1rem;
+    padding: .5rem 1rem;
     display: flex;
     width: 100%;
     gap: .5rem;
+    position: sticky;
+    top:0;
+    background-color: var(--bg);
+    z-index: 1;
   }
 
   &__tab {
