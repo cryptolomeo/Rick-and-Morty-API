@@ -1,0 +1,127 @@
+@use '../abstracts/variables' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--accent);
+  margin: 5px auto;
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  max-width: 280px;
+  min-width: 250px;
+  height: auto;
+
+  &__entity {
+    margin: .8rem;
+    font-size: .6rem;
+    font-family: $font-mono;
+  }
+
+  &__main {
+    border-top: 4px groove var(--accent);
+    border-bottom: 4px double var(--accent);
+  }
+
+  &__image-container {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__content {
+    padding: 0 .8rem .8rem;
+  }
+
+  &__name {
+    font-family: $font-primary;
+    color: var(--accent);
+    margin: .8rem 0;
+    line-height: 1.2;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+
+    p {
+      margin: .2rem 0
+    }
+  }
+
+  &__label {
+    font-family: $font-mono;
+    flex: 0 0 90px; // No crece y no encoge. Reserva
+  }
+
+  &__value {
+    min-width: 0;
+    overflow-wrap: anywhere; //permite partir textos largos cuando sea necesario
+    font-family: $font-primary;
+    color: var(--accent-2);
+  }
+
+  &__footer {
+    margin: .8rem;
+    font-size: .6rem;
+    font-family: $font-mono;
+  }
+
+}
+
+@media (min-width: $bp-tablet) {
+  .card {
+    width: 100%;
+
+    &__entity {
+      font-size: .7rem;
+    }
+
+    &__name {
+      font-size: 1.4rem;
+    }
+
+    &__field {
+      font-size: 1rem;
+    }
+
+    &__footer {
+      font-size: .7rem;
+
+    }
+  }
+}
+
+@media (min-width:$bp-tablet-horizontal) {
+  .card {
+    min-width: 0;
+    max-width: none;
+
+    &__main {
+      display: flex;
+      flex-direction: row;
+    }
+
+    &__image-container {
+      height: 100%;
+      flex: 0 0 40%;
+    }
+
+    &__image {
+      aspect-ratio: 4 / 3;
+      height: 100%;
+    }
+    &__field {}
+  }
+}
+
