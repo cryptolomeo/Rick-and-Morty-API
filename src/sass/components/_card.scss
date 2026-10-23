@@ -3,10 +3,9 @@
 .card {
   display: flex;
   flex-direction: column;
-  border: 2px solid var(--accent);
+  border: 2px dashed var(--accent);
   margin: 5px auto;
   background-color: var(--card-bg);
-  border-radius: 10px;
   max-width: 280px;
   min-width: 250px;
   height: auto;
@@ -18,8 +17,9 @@
   }
 
   &__main {
-    border-top: 4px groove var(--accent);
-    border-bottom: 4px double var(--accent);
+    border-top: 2px dashed var(--accent);
+    border-bottom: 2px dashed var(--accent);
+    flex: 1;
   }
 
   &__image-container {
@@ -36,7 +36,12 @@
   }
 
   &__content {
+    display: flex;
+    gap: 0.2rem;
+    flex-direction: column;
     padding: 0 .8rem .8rem;
+    background-color: black;
+    width: 100%;
   }
 
   &__name {
@@ -55,7 +60,7 @@
     gap: 0.5rem;
 
     p {
-      margin: .2rem 0
+      margin: 0;
     }
   }
 
@@ -75,6 +80,7 @@
     margin: .8rem;
     font-size: .6rem;
     font-family: $font-mono;
+    flex-shrink: 0;
   }
 
 }
@@ -118,10 +124,15 @@
     }
 
     &__image {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
       height: 100%;
     }
     &__field {}
+
+    &__entity,
+    &__footer {
+      font-size: .8rem;
+    }
   }
 }
 
