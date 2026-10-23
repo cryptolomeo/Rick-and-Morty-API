@@ -1,8 +1,9 @@
 // Characters
-export async function getCharacters() {
-  const response = await fetch(
-    new URL("https://rickandmortyapi.com/api/character")
-  );
+export async function getCharacters(page = 1) {
+  const url = new URL("https://rickandmortyapi.com/api/character");
+  url.searchParams.set("page", page);
+
+  const response = await fetch(url);
 
   if (!response.ok) {
     throw new Error("Error al obtener personajes");
