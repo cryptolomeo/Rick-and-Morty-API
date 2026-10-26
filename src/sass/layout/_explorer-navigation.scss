@@ -17,44 +17,31 @@
     text-align: center;
     background-color: var(--bg);
     color: var(--text);
-    border: none;
-    border-radius: 5px;
-    font-weight: 700;
-    padding: .5rem .2rem;
+    padding: .5rem .3rem;
     transition:
-                background-color .3s ease,
-                scale .15s ease;
-    @media (max-width: 320px) {
-      & {
-        font-size: .75rem;
-        padding: .45rem .1rem;
-      }
+            background-color .3s ease,
+            color .3s ease,
+            scale .15s ease;
+
+    &:active {
+      scale: 0.98;
+    }
+
+    &:hover:not(&--active) {
+      background-color: var(--btn-muted-bg);
+    }
+
+    &--active {
+      color: var(--btn-text);
+      background-color: var(--accent);
     }
   }
+}
 
-  &__tab--active {
-    color: var(--btn-text);
-    background-color: var(--accent);
-  }
-
-  &__tab:hover {
-    background-color: color-mix(in srgb, var(--bg) 80%, white);
-
-  }
-
-  &__tab:active {
-    scale: 0.98;
-  }
-
-  &__tab--active:hover {
-    background-color: var(--accent);
-    scale: none;
-    filter: brightness(1.12);
-  }
-
-  &__tab:focus-visible {
-    outline: 3px solid var(--badge);
-    outline-offset: 3px;
+@media (max-width: 320px) {
+  .explorer__tab {
+    font-size: .75rem;
+    padding: .45rem .1rem;
   }
 }
 
