@@ -11,6 +11,7 @@ $theme-light: (
   card-bg:    $color-peach,
   btn-bg:     $color-endo,
   btn-text:   $color-white,
+  btn-muted-bg: color-mix(in srgb, var(--bg) 80%, black),
   success:    $color-green,
   badge:      $color-pink,
 );
@@ -25,6 +26,7 @@ $theme-dark: (
   card-bg:    $color-darkgrey,
   btn-bg:     $color-kiwi-green,
   btn-text:   $color-tardis-blue,
+  btn-muted-bg: color-mix(in srgb, var(--bg) 80%, white),
   success:    $color-green,
   badge:      $color-pink,
 );
