@@ -1,0 +1,55 @@
+@use "../abstracts/variables" as *;
+
+.pagination {
+  display: flex;
+  justify-content: space-around;
+  margin: 2rem 0;
+  align-items: center;
+
+  &__tablet {
+    display: none;
+  }
+
+  &__prev,
+  &__next {
+    background-color: var(--btn-bg);
+    color: var(--bg);
+    padding: .6rem 1.5rem;
+    transition:
+            background-color .3s ease,
+            color .3s ease,
+            scale .15s ease;
+
+    &:hover:not(:disabled) {
+      scale: 1.03;
+    }
+
+    &:active:not(:disabled) {
+      scale: 0.98;
+    }
+
+    &:disabled {
+      background-color: var(--btn-muted-bg);
+      color: var(--text);
+      cursor: not-allowed;
+    }
+  }
+
+  &__current {
+    align-content: center;
+  }
+}
+
+@media (min-width: $bp-tablet) {
+  .pagination {
+
+    &__tablet {
+      display: inline;
+    }
+    &__prev,
+    &__next {
+      padding: .6rem 2rem;
+    }
+  }
+}
+
