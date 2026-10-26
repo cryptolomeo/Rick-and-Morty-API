@@ -2,3 +2,25 @@
 // This file contains all styles related to the button component.
 // -----------------------------------------------------------------------------
 @use "../abstracts";
+
+.btn {
+
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  font-weight: 700;
+  transition:
+            background-color .3s ease,
+            color .3s ease,
+            scale .15s ease,
+            filter .15s ease;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--badge);
+    outline-offset: 3px;
+  }
+}
