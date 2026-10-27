@@ -374,17 +374,23 @@
               </div>
 
               <nav class="pagination" aria-label="Paginación de personajes">
-                <button class="btn pagination__prev" type="button" disabled>
-                  <span>&laquo;</span>
-                  <span class=" pagination__tablet">Anterior</span>
-                </button>
+                <div class="pagination__controls">
+                  <button class="btn pagination__prev" id="prevPage" type="button">
+                    <span>&laquo;</span>
+                    <span class=" pagination__tablet">Anterior</span>
+                  </button>
 
-                <span class="pagination__current">Página 1</span>
+                  <span class="pagination__current">Página 1</span>
 
-                <button class="btn pagination__next" type="button">
-                  <span  class=" pagination__tablet">Siguiente</span>
-                  <span>&raquo;</span>
-                </button>
+                  <button class="btn pagination__next" id="nextPage" type="button">
+                    <span  class=" pagination__tablet">Siguiente</span>
+                    <span>&raquo;</span>
+                  </button>
+                </div>
+
+                <div class="pagination__pages">
+                  <!-- Los números se generan con JavaScript -->
+                </div>
               </nav>
             </div>
 
