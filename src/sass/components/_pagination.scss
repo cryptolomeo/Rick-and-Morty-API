@@ -7,14 +7,36 @@
 
   &__pages {
     display: flex;
-    flex-direction: column;
-    justify-content: space-around;
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap:.5rem;
+    margin: 0 auto;
+  }
+
+  &__number {
+    background-color: var(--btn-muted-bg);
+    color: var(--text);
+    padding: .6rem 1rem;
+
+    &:hover:not(&--active) {
+      scale: 1.1;
+    }
+
+    &:active:not(&--active) {
+      scale: 0.98;
+    }
+  }
+
+  &__number--active {
+    background-color: var(--btn-bg);
+    color: var(--bg);
+    cursor: not-allowed;
   }
 
   &__controls {
     display: flex;
     justify-content: space-around;
-    margin: 2rem 0;
+    margin: 2rem 0 .3rem;
     align-items: center;
     width: 100%;
   }
