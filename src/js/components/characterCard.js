@@ -47,6 +47,7 @@ export function createCharacterCard(characterObj) {
   content.className = "card__content";
 
   image.className = "card__image";
+  image.loading = "lazy";
   image.setAttribute("src", characterObj.image);
   image.setAttribute("alt", characterObj.name);
   name.className = "card__name";
