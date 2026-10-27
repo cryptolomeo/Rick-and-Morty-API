@@ -2,9 +2,22 @@
 
 .pagination {
   display: flex;
-  justify-content: space-around;
-  margin: 2rem 0;
-  align-items: center;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__pages {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+
+  &__controls {
+    display: flex;
+    justify-content: space-around;
+    margin: 2rem 0;
+    align-items: center;
+    width: 100%;
+  }
 
   &__tablet {
     display: none;
