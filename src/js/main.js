@@ -2,6 +2,7 @@ import "../sass/main.scss";
 import {getCharacters} from "./api/rickMortyAPI";
 import {renderCharacters} from "./components/renderCharacters";
 import {renderPagination} from "./navigation/renderPagination";
+import { renderConsoleMessages } from "./components/renderConsoleMessages";
 
 // Declara let currentPage = 1.
 let currentPage = 1;
@@ -62,7 +63,25 @@ export async function loadPage(page , shouldScroll = true) {
   }
 }
 
-// Llamada a loadPage(currentPage) para mostrar la primera página.
+// ---- Orden de ejecucion ---- //
+
+/**
+* 1. Mostrar mensajes uno a uno
+* Promesa que Renderiza los mensajes y cuando se resuelve,
+* continua con la ejecuion del programa
+*/
+const promise = renderConsoleMessages((resolve) => {
+  resolve;
+});
+await promise;
+
+// 2. Activar inetraccion ENTER o TAP
+
+
+/**
+ * 3. Carga del explorador.
+ * Llamada a loadPage(currentPage) para mostrar la primera página.
+ */
 await loadPage(currentPage, false);
 
 // Eventos botones Next, Prev, addition, subtraction y number pages
