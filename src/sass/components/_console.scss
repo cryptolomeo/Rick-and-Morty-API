@@ -69,15 +69,6 @@
     flex-direction: column;
   }
 
-  &__flicker {
-    animation: parpadear 1s infinite;
-  }
-
-  @keyframes parpadear {
-    0%, 100% { opacity: 1; }
-    20%      { opacity: 0; }
-  }
-
   &__sistem-check {
     margin: .4rem 0;
   }
@@ -215,4 +206,13 @@
       padding-left: 1rem;
     }
   }
+}
+
+.flick {
+  animation: parpadear 1s infinite;
+}
+
+@keyframes parpadear {
+  0%, 100% { opacity: 1; }
+  20%      { opacity: 0; }
 }
