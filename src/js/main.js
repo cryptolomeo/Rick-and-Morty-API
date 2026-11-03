@@ -2,12 +2,14 @@ import "../sass/main.scss";
 import {getCharacters} from "./api/rickMortyAPI";
 import {renderCharacters} from "./components/renderCharacters";
 import {renderPagination} from "./navigation/renderPagination";
-import { renderConsoleMessages } from "./components/renderConsoleMessages";
+import {renderConsoleMessages , initConsoleInteraction} from "./components/renderConsoleMessages";
 
 // Declara let currentPage = 1.
 let currentPage = 1;
 // Variable de estado que indica que se estan cargando datos
 let isLoading = false;
+
+
 
 /**
  * Coordina la carga y el renderizado de una página de personajes.
@@ -63,25 +65,21 @@ export async function loadPage(page , shouldScroll = true) {
   }
 }
 
+
+
+
 // ---- Orden de ejecucion ---- //
 
-/**
-* 1. Mostrar mensajes uno a uno
-* Promesa que Renderiza los mensajes y cuando se resuelve,
-* continua con la ejecuion del programa
-*/
-const promise = renderConsoleMessages((resolve) => {
-  resolve;
-});
-await promise;
+// 1. Mostrar mensajes uno a uno
+await renderConsoleMessages();
 
-// 2. Activar inetraccion ENTER o TAP
+// 2. Activar interaccion ENTER o TAP
+await initConsoleInteraction();
+// Ocultar consola
+const consoleTexts = document.querySelector(".console__main");
+consoleTexts.style.display = 'none';
 
-
-/**
- * 3. Carga del explorador.
- * Llamada a loadPage(currentPage) para mostrar la primera página.
- */
+// 3. Carga del explorador.
 await loadPage(currentPage, false);
 
 // Eventos botones Next, Prev, addition, subtraction y number pages
@@ -94,10 +92,10 @@ const paginationNumberPages = document.querySelector(".pagination__pages");
 // Evento Next
 paginationNext.addEventListener("click",async () => await loadPage(currentPage +1));
 
-// Eventro Prev
+// Evento Prev
 paginationPrev.addEventListener("click",async () => await loadPage(currentPage -1));
 
-// Eventro Subtraction
+// Evento Subtraction
 paginationSubtraction.addEventListener("click",async () => await loadPage(currentPage -10));
 
 // Evento Addition
