@@ -4,13 +4,11 @@ import {renderCharacters} from "./components/renderCharacters";
 import {renderPagination} from "./navigation/renderPagination";
 import {renderConsoleMessages , initConsoleInteraction} from "./components/renderConsoleMessages";
 
+// REFACTOR
 // Declara let currentPage = 1.
 let currentPage = 1;
 // Variable de estado que indica que se estan cargando datos
 let isLoading = false;
-
-
-
 /**
  * Coordina la carga y el renderizado de una página de personajes.
  * Actúa como "director de orquesta": no construye tarjetas ni conoce
@@ -70,19 +68,24 @@ export async function loadPage(page , shouldScroll = true) {
 
 // ---- Orden de ejecucion ---- //
 
-// 1. Mostrar mensajes uno a uno
+// 1. Mostrar mensajes uno a uno. Animación de  bienvenida
 await renderConsoleMessages();
 
 // 2. Activar interaccion ENTER o TAP
 await initConsoleInteraction();
-// Ocultar consola
+
+// 3. Ocultar consola
 const consoleTexts = document.querySelector(".console__main");
 consoleTexts.style.display = 'none';
 
-// 3. Carga del explorador.
+// 4. Carga del explorador. Primera pagina
 await loadPage(currentPage, false);
 
-// Eventos botones Next, Prev, addition, subtraction y number pages
+// 5. Eventos de navegacion
+// Funcion()
+
+//REFACTOR
+// botones Next, Prev, addition, subtraction y number pages
 const paginationNext = document.getElementById("nextPage");
 const paginationPrev = document.getElementById("prevPage");
 const paginationSubtraction = document.querySelector(".pagination__subtraction");
