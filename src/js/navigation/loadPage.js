@@ -65,3 +65,11 @@ export async function loadPage(page , shouldScroll = true) {
     isLoading = false;
   }
 }
+
+/**
+ * Funcion que devulve la pagina actual
+ * @returns {number}
+ */
+export function getCurrentPage() {
+  return currentPage;
+}
