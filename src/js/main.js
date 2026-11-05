@@ -15,7 +15,7 @@ const consoleTexts = document.querySelector(".console__main");
 consoleTexts.style.display = 'none';
 
 // 4. Carga del explorador. Primera pagina
-await loadPage(currentPage, false);
+await loadPage(1, false);
 
 // 5. Eventos de navegacion
 // Funcion()
@@ -29,16 +29,16 @@ const paginationAddition = document.querySelector(".pagination__addition");
 const paginationNumberPages = document.querySelector(".pagination__pages");
 
 // Evento Next
-paginationNext.addEventListener("click",async () => await loadPage(currentPage +1));
+paginationNext.addEventListener("click",async () => await loadPage(getCurrentPage() +1));
 
 // Evento Prev
-paginationPrev.addEventListener("click",async () => await loadPage(currentPage -1));
+paginationPrev.addEventListener("click",async () => await loadPage(getCurrentPage() -1));
 
-// Evento Subtraction
-paginationSubtraction.addEventListener("click",async () => await loadPage(currentPage -10));
+// Evento Subtraction: -10 paginas
+paginationSubtraction.addEventListener("click",async () => await loadPage(getCurrentPage() -10));
 
-// Evento Addition
-paginationAddition.addEventListener("click",async () => await loadPage(currentPage +10));
+// Evento Addition: +10 páginas
+paginationAddition.addEventListener("click",async () => await loadPage(getCurrentPage() +10));
 
 // Evento number Pages
 paginationNumberPages.addEventListener("click", async (e) => {
