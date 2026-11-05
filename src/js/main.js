@@ -1,6 +1,6 @@
 import "../sass/main.scss";
 import {renderConsoleMessages , initConsoleInteraction} from "./components/renderConsoleMessages";
-import { loadPage, getCurrentPage } from "./navigation/loadPage";
+import { loadPage, getCurrentPage } from "./navigation/pageManager";
 
 // ---- Orden de ejecucion ---- //
 
