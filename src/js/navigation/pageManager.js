@@ -1,6 +1,6 @@
 import {getCharacters} from "../api/rickMortyAPI";
 import {renderCharacters} from "../components/renderCharacters";
-import {renderPagination} from "../navigation/renderPagination";
+import {renderPagination} from "./renderPagination";
 
 // Variables necesarias:
 // Página actual.
