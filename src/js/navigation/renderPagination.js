@@ -1,4 +1,9 @@
 export function renderPagination(currentPage, totalPages) {
+
+  // Hace visible los botones de navegacion en caso de estar ocultos
+  const paginationButtons = document.querySelector(".pagination");
+  paginationButtons.hidden = false;
+
   // Actualizar texto «Página X»
   let spanCurrentPage = document.querySelector(".pagination__current");
   spanCurrentPage.textContent = `Página ${currentPage}`;
