@@ -6,6 +6,10 @@
   gap: 1rem;
   font-size: .8rem;
 
+  &[hidden] {
+    display: none;
+  }
+
   &__pages {
     display: flex;
     flex-direction: row;
