@@ -200,7 +200,28 @@
 
             <!-- Resultados de la exploración cargados desde la API -->
             <div class="explorer__results" id="results">
+              <!-- Template for Seleton cards -->
+              <template id="skeleton-template">
+                <div class="card card--skeleton">
+                  <div class="card__entity card__entity--skeleton"></div>
+
+                  <div class="card__main card__main--skeleton">
+                    <div class="card__image-container skeleton__image"></div>
+
+                    <div class="card__content skeleton__content">
+                      <h2 class="skeleton__name"></h2>
+                      <div class="skeleton__line"></div>
+                      <div class="skeleton__line"></div>
+                      <div class="skeleton__line"></div>
+                    </div>
+                  </div>
+
+                  <div class="card__footer card__footer--skeleton"></div>
+                </div>
+              </template>
+
               <div class="explorer__results-grid" id="results-grid">
+
                 <!-- Tarjetas de prueba -->
                 <!--
                 <div class="card">
