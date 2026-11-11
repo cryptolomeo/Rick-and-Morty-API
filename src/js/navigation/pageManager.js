@@ -1,6 +1,7 @@
 import {getCharacters} from "../api/rickMortyAPI";
 import {renderCharacters} from "../components/renderCharacters";
 import {renderPagination} from "./renderPagination";
+import {renderSkeleton} from "../components/renderSkeleton";
 
 // Variables necesarias:
 // Página actual.
@@ -30,8 +31,23 @@ export async function loadPage(page , shouldScroll = true) {
   // Actualiza variable de estado: cargando
   isLoading = true;
 
+  // Guardar cards para restablecerlas si falla la API
+  const resultsGrid = document.getElementById("results-grid");
+  const previousCards = [...resultsGrid.children];
+
   // Manejador de errores por si falla la respuesta de la API
   try {
+    // Crear grid de carga con skeleton cards
+    renderSkeleton();
+
+    // Desplaza la pantalla hasta el principio del contenedor
+    if (shouldScroll) {
+      resultsGrid.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
     // Llama a getCharacters(page) y espera su respuesta.
     let data = await getCharacters(page);
     // Obtiene personajes
@@ -46,18 +62,11 @@ export async function loadPage(page , shouldScroll = true) {
     // Renderizar paginacion
     renderPagination(currentPage, data.info.pages)
 
-    // Desplaza la pantalla hasta el principio del contenedor
-    const resultsGrid = document.getElementById("results-grid");
-    if (shouldScroll) {
-      resultsGrid.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }
-
   // Captura el error
   } catch (error) {
     console.error(error);
+    // Reestablecer cards grid con los elementos anteriores
+    resultsGrid.replaceChildren(...previousCards);
 
   // Ejecucion al finalizar el manejo de errores.
   } finally {
