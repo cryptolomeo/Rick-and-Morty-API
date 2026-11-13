@@ -1,5 +1,5 @@
 export function renderSkeleton() {
-  const template = document.querySelector("#skeleton-template");
+  const template = document.querySelector("#skeleton");
   const resultsGrid = document.querySelector("#results-grid");
 
   // 1. Vaciar el contenedor
