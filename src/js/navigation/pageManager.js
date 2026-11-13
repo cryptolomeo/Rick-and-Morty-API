@@ -2,6 +2,7 @@ import {getCharacters} from "../api/rickMortyAPI";
 import {renderCharacters} from "../components/renderCharacters";
 import {renderPagination} from "./renderPagination";
 import {renderSkeleton} from "../components/renderSkeleton";
+import {renderError} from "../components/renderError";
 
 // Variables necesarias:
 // Página actual.
@@ -71,17 +72,11 @@ export async function loadPage(page , shouldScroll = true) {
       alert("No se han podido cargar los personajes de la nueva pagina. Comprueba tu conexión e inténtalo de nuevo.")
 
     } else {
-      // Crear texto y boton
-      const container = document.createElement('div');
-      const text = document.createElement('p');
-      text.textContent = 'No se han podido cargar los personajes. Comprueba tu conexión e inténtalo de nuevo.';
-      const button = document.createElement('button');
-      button.textContent= "Reintentar";
-      button.className = 'btn';
-      button.onclick = () => loadPage(1);
-      container.append(text, button);
-      resultsGrid.replaceChildren(container);
-
+      // Renderiza texto de error y boton Reload
+      renderError(
+        resultsGrid,
+        () => loadPage(page)
+      );
     }
 
   // Ejecucion al finalizar el manejo de errores.
