@@ -33,7 +33,7 @@ export async function loadPage(page , shouldScroll = true) {
 
   // Guardar cards para restablecerlas si falla la API
   const resultsGrid = document.getElementById("results-grid");
-  const previousCards = [...resultsGrid.children];
+  const previousCards = resultsGrid.querySelectorAll(".card:not(.card--skeleton)");
 
   // Manejador de errores por si falla la respuesta de la API
   try {
@@ -65,8 +65,24 @@ export async function loadPage(page , shouldScroll = true) {
   // Captura el error
   } catch (error) {
     console.error(error);
-    // Reestablecer cards grid con los elementos anteriores
-    resultsGrid.replaceChildren(...previousCards);
+    if (previousCards.length) {
+      // Reestablecer cards grid con los elementos anteriores
+      resultsGrid.replaceChildren(...previousCards);
+      alert("No se han podido cargar los personajes de la nueva pagina. Comprueba tu conexión e inténtalo de nuevo.")
+
+    } else {
+      // Crear texto y boton
+      const container = document.createElement('div');
+      const text = document.createElement('p');
+      text.textContent = 'No se han podido cargar los personajes. Comprueba tu conexión e inténtalo de nuevo.';
+      const button = document.createElement('button');
+      button.textContent= "Reintentar";
+      button.className = 'btn';
+      button.onclick = () => loadPage(1);
+      container.append(text, button);
+      resultsGrid.replaceChildren(container);
+
+    }
 
   // Ejecucion al finalizar el manejo de errores.
   } finally {
