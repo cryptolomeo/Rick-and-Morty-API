@@ -1,0 +1,101 @@
+@use "../abstracts/variables" as *;
+.skeleton {
+
+  &__entity,
+  &__name,
+  &__line,
+  &__footer {
+    // background-color: var(--content-bg);
+    border-radius: 3px;
+    opacity:.2;
+  }
+
+
+  &__entity {
+    margin: .8rem;
+    height: .6rem;
+    width: 40%;
+  }
+
+  &__image {
+    // background-color: var(--bg);
+    aspect-ratio: 1 / 1;
+    opacity:.5;
+
+  }
+
+  &__name {
+    margin: .8rem 0;
+    height: 1.2rem;
+    width: 40%;
+  }
+
+  &__line {
+    height: 1rem;
+    width: 80%;
+  }
+
+  &__footer {
+    margin: .8rem;
+    height: .6rem;
+    width: 90%;
+  }
+}
+
+@media (min-width: $bp-tablet) {
+  .skeleton {
+
+    &__entity,
+    &__footer {
+      height: .7rem;
+    }
+
+    &__name {
+      height: 1.4rem;
+    }
+
+    &__line {
+      height: 1rem;
+    }
+  }
+}
+
+@media (min-width: $bp-tablet-horizontal) {
+  .skeleton {
+
+    &__entity,
+    &__footer {
+      height: .8rem;
+    }
+
+    &__name {
+      height: 1.4rem;
+    }
+  }
+}
+
+.skeleton__image,
+.skeleton__name,
+.skeleton__line,
+.skeleton__entity,
+.skeleton__footer {
+  background: linear-gradient(
+    90deg,
+    #444 0%,
+    #888 50%,
+    #444 100%
+  );
+
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
