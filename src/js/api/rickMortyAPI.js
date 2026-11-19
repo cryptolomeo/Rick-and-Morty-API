@@ -1,16 +1,29 @@
 // Characters
-export async function getCharacters(page = 1) {
+/**
+ * Obtiene una lista paginada de personajes de la API de Rick and Morty.
+ *
+ * @param {number} [page=1] - Número de página a consultar.
+ * @param {string} [name=""] - Nombre del personaje para filtrar (opcional).
+ * @returns {Promise<Object>} Promesa que resuelve con los datos de la API.
+ */
+export async function getCharacters(page = 1, name = "") {
   const url = new URL("https://rickandmortyapi.com/api/character");
 
   // Añade el parametro page con el numero de pagina correspondiente a cargar.
   url.searchParams.set("page", page);
 
+  // Si el usuario escribe para buscar
+  if (name) {
+    url.searchParams.set("name", name);
+  }
+
+  // Llamada a la API
   const response = await fetch(url);
 
   // Lanza un error cuando la respuesta HTTP no es correcta.
   if (!response.ok) {
     throw new Error("Error al obtener personajes");
-  }
+  };
 
   const data = await response.json();
 
