@@ -6,6 +6,13 @@ export function renderPagination(currentPage, totalPages) {
   const searchComponent = document.querySelector(".search");
   searchComponent.hidden = false;
 
+  // Oculta botones si hay una página solamente
+  paginationButtons.hidden = totalPages <= 1;
+  // Aborta ejecucion para no crear paginacion
+  if (totalPages <= 1) {
+    return;
+  }
+
   // Actualizar texto «Página X»
   let spanCurrentPage = document.querySelector(".pagination__current");
   spanCurrentPage.textContent = `Página ${currentPage}`;
@@ -28,7 +35,7 @@ export function renderPagination(currentPage, totalPages) {
 
   // Dibujar números de página
   // 1. Crear elementos
-  let pages = document.querySelector(".pagination__pages");
+  let paginationPages = document.querySelector(".pagination__pages");
   let buttonA = document.createElement("button");
   let buttonB = document.createElement("button");
   let buttonC = document.createElement("button");
@@ -41,7 +48,7 @@ export function renderPagination(currentPage, totalPages) {
     b => b.className = "btn pagination__number"
   );
 
-  pages.replaceChildren();
+  paginationPages.replaceChildren(); // Vacia paginacion
   if (currentPage <= 3) {
     buttonA.textContent = 1;
     buttonB.textContent = 2;
@@ -69,6 +76,6 @@ export function renderPagination(currentPage, totalPages) {
 
   // 3. Construir las relaciones
   buttonArray.forEach(
-    b => pages.appendChild(b)
+    b => paginationPages.appendChild(b)
   );
 }
