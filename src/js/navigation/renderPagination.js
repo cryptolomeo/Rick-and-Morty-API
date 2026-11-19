@@ -1,15 +1,17 @@
 export function renderPagination(currentPage, totalPages) {
 
-  // Hace visible los botones de navegacion y el buscador en caso de estar ocultos
+  // Hace visible los botones de navegacion
   const paginationButtons = document.querySelector(".pagination");
   paginationButtons.hidden = false;
+
+  // Mostrar el buscador
   const searchComponent = document.querySelector(".search");
   searchComponent.hidden = false;
-  const paginationPages = document.querySelector(".pagination__pages");
 
   // Oculta botones si hay una página solamente
-  paginationPages.hidden = totalPages <= 1;
-  // Aborta ejecucion para no crear paginacion
+  paginationButtons.hidden = totalPages <= 1;
+
+  // No continuar si no hay más páginas disponibles
   if (totalPages <= 1) {
     return;
   }
@@ -34,48 +36,52 @@ export function renderPagination(currentPage, totalPages) {
   const paginationAddition = document.querySelector(".pagination__addition");
   paginationAddition.disabled = currentPage > totalPages - 10;
 
-  // Dibujar números de página
-  // 1. Crear elementos
-  let buttonA = document.createElement("button");
-  let buttonB = document.createElement("button");
-  let buttonC = document.createElement("button");
-  let buttonD = document.createElement("button");
-  let buttonE = document.createElement("button");
-  const buttonArray = [buttonA, buttonB, buttonC, buttonD, buttonE];
+  // ---- //
+  // Número máximo de botones numéricos que queremos mostrar.
+  // Si existen menos de 5 páginas, se mostrarán solo las disponibles.
+  const visiblePages = 5;
 
-  // 2. Asignar clases y datos
-  buttonArray.forEach(
-    b => b.className = "btn pagination__number"
+  // Calcula el número de la primera página que aparecerá en la paginación.
+  const startPage = Math.max(
+    1, // Límite inferior: nunca podemos empezar antes de la página 1.
+
+    Math.min(
+      currentPage - 2, // Intenta colocar la página actual en el centro de los 5 botones.
+
+      totalPages - visiblePages + 1 // Evita que los botones sobrepasen la última página.
+    )
   );
 
-  paginationPages.replaceChildren(); // Vacia paginacion
-  if (currentPage <= 3) {
-    buttonA.textContent = 1;
-    buttonB.textContent = 2;
-    buttonC.textContent = 3;
-    buttonD.textContent = 4;
-    buttonE.textContent = 5;
-    buttonArray.find(b => b.textContent === String(currentPage))?.classList.add("pagination__number--active");
+  // Calcula el número de la última página que aparecerá en la paginación.
+  const endPage = Math.min(
+    totalPages, // Límite superior: nunca podemos superar el total de páginas.
 
-  } else if (currentPage >= totalPages - 2) {
-    buttonA.textContent = totalPages - 4;
-    buttonB.textContent = totalPages - 3;
-    buttonC.textContent = totalPages - 2;
-    buttonD.textContent = totalPages - 1;
-    buttonE.textContent = totalPages;
-    buttonArray.find(b => b.textContent === String(currentPage))?.classList.add("pagination__number--active");
-
-  } else {
-    buttonA.textContent = currentPage - 2;
-    buttonB.textContent = currentPage - 1;
-    buttonC.textContent = currentPage;
-    buttonC.classList.add("pagination__number--active");
-    buttonD.textContent = currentPage + 1;
-    buttonE.textContent = currentPage + 2;
-  };
-
-  // 3. Construir las relaciones
-  buttonArray.forEach(
-    b => paginationPages.appendChild(b)
+    startPage + visiblePages - 1 // Permite mostrar un máximo de 5 páginas desde startPage.
   );
+
+  const paginationPages = document.querySelector(".pagination__pages");
+
+  // Elimina los botones numéricos anteriores
+  paginationPages.replaceChildren();
+
+  // Crea un botón por cada página dentro del rango calculado
+  for (let page = startPage; page <= endPage; page++) {
+
+    // 1. Crear un botón
+    let buttonNumber = document.createElement("button");
+
+    // 2. Asignarle las clases
+    buttonNumber.className = "btn pagination__number";
+
+    // 3. Introducir el número de página
+    buttonNumber.textContent = page;
+
+    // 4. Marcarlo como activo si corresponde
+    if (page === currentPage) {
+     buttonNumber.classList.add("pagination__number--active");
+    }
+
+    // 5. Añadirlo al contenedor
+    paginationPages.appendChild(buttonNumber);
+  }
 }
