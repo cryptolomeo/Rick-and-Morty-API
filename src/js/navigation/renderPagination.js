@@ -5,9 +5,10 @@ export function renderPagination(currentPage, totalPages) {
   paginationButtons.hidden = false;
   const searchComponent = document.querySelector(".search");
   searchComponent.hidden = false;
+  const paginationPages = document.querySelector(".pagination__pages");
 
   // Oculta botones si hay una página solamente
-  paginationButtons.hidden = totalPages <= 1;
+  paginationPages.hidden = totalPages <= 1;
   // Aborta ejecucion para no crear paginacion
   if (totalPages <= 1) {
     return;
@@ -23,7 +24,7 @@ export function renderPagination(currentPage, totalPages) {
 
   // Activar/desactivar «Siguiente»
   const paginationNext = document.getElementById("nextPage");
-  paginationNext.disabled = currentPage === totalPages;
+  paginationNext.disabled = currentPage >= totalPages;
 
   // Activar/desactivar «-10»
   const paginationSubtraction = document.querySelector(".pagination__subtraction");
@@ -35,7 +36,6 @@ export function renderPagination(currentPage, totalPages) {
 
   // Dibujar números de página
   // 1. Crear elementos
-  let paginationPages = document.querySelector(".pagination__pages");
   let buttonA = document.createElement("button");
   let buttonB = document.createElement("button");
   let buttonC = document.createElement("button");
