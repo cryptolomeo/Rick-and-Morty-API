@@ -9,6 +9,17 @@ import {renderError} from "../components/renderError";
 let currentPage = 1;
 // Variable de estado que indica que se estan cargando datos
 let isLoading = false;
+// Variable de busqueda que coincide con la de pageManager.js
+let currentSearch = "";
+
+/**
+ * Funcion Setter que recibe un nombre y lo guarda en la variable de busqueda
+ * Sirve para actualizar la variable de busqueda
+ */
+
+export function setCurrentSearch(name) {
+  currentSearch = name;
+}
 
 /**
  * Coordina la carga y el renderizado de una página de personajes.
@@ -23,7 +34,7 @@ let isLoading = false;
  * // Cargar la primera página
  * await loadPage(1);
  */
-export async function loadPage(page , shouldScroll = true) {
+export async function loadPage(page, shouldScroll = true) {
   // Si ya hay una carga no volver a ejecutar
   if (isLoading) {
     return
@@ -50,7 +61,7 @@ export async function loadPage(page , shouldScroll = true) {
     }
 
     // Llama a getCharacters(page) y espera su respuesta.
-    let data = await getCharacters(page);
+    let data = await getCharacters(page, currentSearch);
     // Obtiene personajes
     let characters = data.results;
 
