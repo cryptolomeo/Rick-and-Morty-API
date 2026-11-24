@@ -47,6 +47,7 @@ export async function loadPage(page, shouldScroll = true) {
   const resultsGrid = document.getElementById("results-grid");
   const previousCards = resultsGrid.querySelectorAll(".card:not(.card--skeleton)");
 
+
   // Manejador de errores por si falla la respuesta de la API
   try {
     // Crear grid de carga con skeleton cards
@@ -74,10 +75,23 @@ export async function loadPage(page, shouldScroll = true) {
     // Renderizar paginacion
     renderPagination(currentPage, data.info.pages)
 
+
   // Captura el error
   } catch (error) {
     console.error(error);
-    if (previousCards.length) {
+
+    if (currentSearch && error.status === 404) {
+      // Eliminar  skeletons
+      resultsGrid.replaceChildren();
+      // Añadir mensaje
+      const emptySearch = document.createElement("p");
+      emptySearch.textContent = "No results found";
+      resultsGrid.appendChild(emptySearch);
+      const pagination = document.querySelector(".pagination");
+      // Oculta paginacion por si existe en la busqueda anterior
+      pagination.hidden = true;
+
+    } else if (previousCards.length) {
       // Reestablecer cards grid con los elementos anteriores
       resultsGrid.replaceChildren(...previousCards);
       alert("No se han podido cargar los personajes de la nueva pagina. Comprueba tu conexión e inténtalo de nuevo.")
@@ -90,12 +104,15 @@ export async function loadPage(page, shouldScroll = true) {
       );
     }
 
+
   // Ejecucion al finalizar el manejo de errores.
   } finally {
     // Activar la ejecucion de la funcion
     isLoading = false;
   }
 }
+
+
 
 /**
  * Funcion que devulve la pagina actual
