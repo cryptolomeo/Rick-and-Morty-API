@@ -22,8 +22,17 @@ export async function getCharacters(page = 1, name = "") {
 
   // Lanza un error cuando la respuesta HTTP no es correcta.
   if (!response.ok) {
-    throw new Error("Error al obtener personajes");
-  };
+  // Crear el error con su mensaje y código HTTP
+  const error = new Error(
+    `Error al obtener personajes. Código: ${response.status}`
+  );
+
+  // Guardar el código HTTP como propiedad del error
+  error.status = response.status;
+
+  // Lanzar el error
+  throw error;
+}
 
   const data = await response.json();
 
