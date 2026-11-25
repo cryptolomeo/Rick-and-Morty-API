@@ -23,6 +23,8 @@ export function setCurrentSearch(name) {
   currentSearch = name;
 }
 
+
+
 /**
  * Coordina la carga y el renderizado de una página de personajes.
  * Actúa como "director de orquesta": no construye tarjetas ni conoce
@@ -170,4 +172,16 @@ export async function loadPage(page, shouldScroll = true) {
  */
 export function getCurrentPage() {
   return currentPage;
+}
+
+
+
+/**
+ * Cancela la petición activa si existe.
+ * No inicia ninguna petición nueva.
+ */
+export function cancelActiveRequest() {
+  if (activeController) {
+    activeController.abort();
+  }
 }
