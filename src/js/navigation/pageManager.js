@@ -7,10 +7,12 @@ import {renderError} from "../components/renderError";
 // Variables necesarias:
 // Página actual.
 let currentPage = 1;
-// Variable de estado que indica que se estan cargando datos
-let isLoading = false;
 // Variable de busqueda que coincide con la de pageManager.js
 let currentSearch = "";
+// Variable para conservar el controlador de la petición activa
+let activeController = null;
+// Conserva las últimas tarjetas de personajes cargadas correctamente
+let lastRenderedCards = [];
 
 /**
  * Funcion Setter que recibe un nombre y lo guarda en la variable de busqueda
@@ -35,18 +37,21 @@ export function setCurrentSearch(name) {
  * await loadPage(1);
  */
 export async function loadPage(page, shouldScroll = true) {
-  // Si ya hay una carga no volver a ejecutar
-  if (isLoading) {
-    return
+  // PROTECCION 1: cancelar la petición anterior
+  // Aborta peticion anterior si existiera
+  if (activeController) {
+    activeController.abort();
   }
 
-  // Actualiza variable de estado: cargando
-  isLoading = true;
+  // Crear controlador para petición nueva
+  // 1. controller permanece asociado a su propia ejecución (variable local -> declarada dentro)
+  const controller = new AbortController();
+  // 2. activeController se actualiza cada vez que comienza una petición nueva (variable global -> declarada fuera)
+  activeController = controller; // Peticion reciente
+  // Aclaración: Comparándolos podemos saber si una petición sigue siendo la actual. Bloque FINALLY
 
-  // Guardar cards para restablecerlas si falla la API
+  // Selecciona el contenedos donde se renderizan las cards
   const resultsGrid = document.getElementById("results-grid");
-  const previousCards = resultsGrid.querySelectorAll(".card:not(.card--skeleton)");
-
 
   // Manejador de errores por si falla la respuesta de la API
   try {
@@ -62,12 +67,28 @@ export async function loadPage(page, shouldScroll = true) {
     }
 
     // Llama a getCharacters(page) y espera su respuesta.
-    let data = await getCharacters(page, currentSearch);
+    let data = await getCharacters(
+      page,
+      currentSearch,
+      controller.signal // señal del controlador local: controller
+    );
+
+    // PROTECCION 2: evitar renderizados desactualizados
+    // Si esta petición ya no es la activa, detener la ejecución
+    // Evitamos que una peticion antigua modifique currentPage,
+    //  lastRenderCards o la paginacion
+    if (activeController !== controller) {
+      return;
+    }
+
     // Obtiene personajes
     let characters = data.results;
 
     // Pasa los personajes a renderCharacters() para renderizar
     renderCharacters(characters);
+
+    // Almacena las tarjetas renderizadas y poder recuperarlas
+    lastRenderedCards = [...resultsGrid.querySelectorAll(".card:not(.card--skeleton)")]
 
     // Actualizar currentPage al valor actual
     currentPage = page;
@@ -78,8 +99,27 @@ export async function loadPage(page, shouldScroll = true) {
 
   // Captura el error
   } catch (error) {
-    console.error(error);
+    // PROTECCION 3: gestionar una cancelación
+    // Si hemos cancelado voluntariamente la petición,
+    // terminamos esta ejecución sin mostrar ningún error.
+    if (error.name === "AbortError") {
+      // Sin return entraria en el bucle if y mostraria el caso C o el B
+      return;
+    }
 
+    // Proteccion 4: errores de peticiones obsoletas
+    if (activeController !== controller) {
+      return;
+    }
+
+    // La propiedad status se la pasamos en la peticion HTTP de getCharacters()
+    console.error(`
+      -Nombre: ${error.name}
+      -Estado: ${error.status}
+      -Error: ${error}`
+    );
+
+    // A. Busqueda actual que no encuentra resultados
     if (currentSearch && error.status === 404) {
       // Eliminar  skeletons
       resultsGrid.replaceChildren();
@@ -91,11 +131,16 @@ export async function loadPage(page, shouldScroll = true) {
       // Oculta paginacion por si existe en la busqueda anterior
       pagination.hidden = true;
 
-    } else if (previousCards.length) {
+    // B. Error en la API que restaura pagina anterior
+    } else if (lastRenderedCards.length) {
       // Reestablecer cards grid con los elementos anteriores
-      resultsGrid.replaceChildren(...previousCards);
+      // Spread operator porque la f() requiere nodos
+      // Ej: resultsGrid.replaceChildren(card1, card2, card3);
+      // Se expande el array
+      resultsGrid.replaceChildren(...lastRenderedCards);
       alert("No se han podido cargar los personajes de la nueva pagina. Comprueba tu conexión e inténtalo de nuevo.")
 
+    // C. Error en la carga de la primera página de la API (no hay anterior)
     } else {
       // Renderiza texto de error y boton Reload
       renderError(
@@ -107,8 +152,13 @@ export async function loadPage(page, shouldScroll = true) {
 
   // Ejecucion al finalizar el manejo de errores.
   } finally {
-    // Activar la ejecucion de la funcion
-    isLoading = false;
+    // PROTECCIÓN 5: estado de carga
+    // Solo la petición más reciente puede finalizar el estado
+    // de carga y liberar el controlador activo.
+    // Ultima peticion activa = Peticion actual
+    if (activeController === controller) {
+      activeController = null;
+    }
   }
 }
 
