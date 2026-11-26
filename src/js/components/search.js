@@ -15,21 +15,19 @@ export function initSearch() {
 
   // 2. Escuchar el evento input
   searchInput.addEventListener("input", (event) => {
-    // 3. Obtener el texto
+    // Obtener el texto
     const text = event.target.value.trim()
-    // 4. Setter que actualiza variable en pageManager.js
+    // Setter que actualiza variable en pageManager.js
     setCurrentSearch(text);
-    // 5. Cancela peticion anterior, en el caso de existir
+    // Cancela peticion anterior, en el caso de existir
     cancelActiveRequest();
-    // 6. Temporizador para activar carga de la pagina
+    // Temporizador para activar carga de la pagina
     clearTimeout(timer); // Limpia ejecuciones anteriores
     timer = setTimeout(loadPage, 500, 1, false);
   });
 
-  // Seleccionamos boton Clear
+  // 3. Seleccionamos boton Clear y añadimos funcion al boton
   const clearButton = document.querySelector(".btn__clear");
-
-  // Añadimos funcion al boton
   clearButton.onclick = clearInput;
 
 
@@ -58,16 +56,3 @@ export function initSearch() {
 
   }
 }
-
-
-/**
- * Usuario escribe "Rick"
-          ↓
- * Evento input
-          ↓
- * text = "Rick"
-          ↓
- * setCurrentSearch("Rick")
-          ↓
- * currentSearch = "Rick"
- */
