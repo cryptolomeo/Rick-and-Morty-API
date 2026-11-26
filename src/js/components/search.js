@@ -1,4 +1,7 @@
 import {setCurrentSearch, loadPage, cancelActiveRequest} from "../navigation/pageManager";
+
+
+
 /**
  * Funcion que se encarga de registrar el evento en el input
  * @returns {void}
@@ -22,6 +25,38 @@ export function initSearch() {
     clearTimeout(timer); // Limpia ejecuciones anteriores
     timer = setTimeout(loadPage, 500, 1, false);
   });
+
+  // Seleccionamos boton Clear
+  const clearButton = document.querySelector(".btn__clear");
+
+  // Añadimos funcion al boton
+  clearButton.onclick = clearInput;
+
+
+
+  /**
+   * Funcion que limpia la busqueda borrando el campo y cargando la pagina 1.
+   * @returns {void}
+   */
+  function clearInput () {
+    // 1. Comprobar si el buscador está vacío.
+    if (!searchInput.value) {
+      return
+    }
+
+    // 2. Cancelar el temporizador pendiente.
+    clearTimeout(timer);
+
+    // 3. Vacia el input
+    searchInput.value = "";
+
+    // 4. Usamos setter para vaciar variable de pageManager.js
+    setCurrentSearch("");
+
+    // 5. Activamos carga de primera pagina
+    loadPage(1, false);
+
+  }
 }
 
 
