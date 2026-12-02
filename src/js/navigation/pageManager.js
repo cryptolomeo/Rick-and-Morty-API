@@ -7,8 +7,13 @@ import {renderError} from "../components/renderError";
 // Variables necesarias:
 // Página actual.
 let currentPage = 1;
-// Variable de busqueda que coincide con la de pageManager.js
-let currentSearch = "";
+// Objeto de busqueda que coincide con la de pageManager.js
+let currentSearch = {
+      name : "",
+      status : "",
+      gender : "",
+      species : ""
+    };
 // Variable para conservar el controlador de la petición activa
 let activeController = null;
 // Conserva las últimas tarjetas de personajes cargadas correctamente
