@@ -20,14 +20,18 @@ let activeController = null;
 let lastRenderedCards = [];
 
 /**
- * Funcion Setter que recibe un nombre y lo guarda en la variable de busqueda
- * Sirve para actualizar la variable de busqueda
+ * Funcion Setter que recibe un filtro y un valor.
+ * Asigna el valor de filtro en el objeto de busqueda.
+ * Sirve para actualizar el objeto de busqueda.
  */
 
-export function setCurrentSearch(name) {
-  currentSearch = name;
-}
-
+export function setCurrentSearch(filter, value ) {
+  // Comprueba que la propiedad de filtro existe
+  if (filter in currentSearch) {
+    // Actualiza el valor del filtro
+    currentSearch[filter] = value;
+  }
+};
 
 
 /**
