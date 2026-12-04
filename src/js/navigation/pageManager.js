@@ -34,6 +34,20 @@ export function setCurrentSearch(filter, value ) {
 };
 
 
+
+/**
+ * Funcion que borra el valor de las propiedades de currentSearch
+ * @returns {void}
+ */
+export function resetSearch() {
+  currentSearch.name = "";
+  currentSearch.status = "";
+  currentSearch.gender = "";
+  currentSearch.species = "";
+}
+
+
+
 /**
  * Coordina la carga y el renderizado de una página de personajes.
  * Actúa como "director de orquesta": no construye tarjetas ni conoce
