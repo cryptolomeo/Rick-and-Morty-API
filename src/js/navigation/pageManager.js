@@ -145,7 +145,10 @@ export async function loadPage(page, shouldScroll = true) {
     );
 
     // A. Busqueda actual que no encuentra resultados
-    if (currentSearch && error.status === 404) {
+    // Extraemos los valores en un Array
+    let values = Object.values(currentSearch);
+    // Un campo del filtro relleno && error 404
+    if (values.some(e => e) && error.status === 404) {
       // Eliminar  skeletons
       resultsGrid.replaceChildren();
       // Añadir mensaje
