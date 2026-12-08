@@ -6,15 +6,17 @@
  * @param {string} [name=""] - Nombre del personaje para filtrar (opcional).
  * @returns {Promise<Object>} Promesa que resuelve con los datos de la API.
  */
-export async function getCharacters(page = 1, name = "", signal) {
+export async function getCharacters(page = 1, filter = {}, signal) {
   const url = new URL("https://rickandmortyapi.com/api/character");
 
   // Añade el parametro page con el numero de pagina correspondiente a cargar.
   url.searchParams.set("page", page);
 
-  // Si el usuario escribe para buscar
-  if (name) {
-    url.searchParams.set("name", name);
+  // Contruye la url con los parametros del objeto filter
+  for (const [key, value] of Object.entries(filter)) {
+    if (value) {
+      url.searchParams.set(key, value);
+    }
   }
 
   // Llamada a la API con una señal para abortar llamada
