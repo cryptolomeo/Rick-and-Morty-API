@@ -54,6 +54,7 @@ export function createCharacterCard(characterObj) {
   name.textContent = characterObj.name;
 
   let fieldStatus = createField("Status", characterObj.status);
+  let fieldGender = createField("Gender", characterObj.gender);
   let fieldSpecies = createField("Species", characterObj.species);
   let fieldOrigin = createField("Origin", characterObj.origin?.name);
 
@@ -67,6 +68,7 @@ export function createCharacterCard(characterObj) {
   imageContainer.appendChild(image);
   content.appendChild(name);
   content.appendChild(fieldStatus);
+  content.appendChild(fieldGender);
   content.appendChild(fieldSpecies);
   content.appendChild(fieldOrigin);
 
