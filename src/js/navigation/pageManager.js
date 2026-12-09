@@ -19,12 +19,13 @@ let activeController = null;
 // Conserva las últimas tarjetas de personajes cargadas correctamente
 let lastRenderedCards = [];
 
+
+
 /**
  * Funcion Setter que recibe un filtro y un valor.
  * Asigna el valor de filtro en el objeto de busqueda.
  * Sirve para actualizar el objeto de busqueda.
  */
-
 export function setCurrentSearch(filter, value ) {
   // Comprueba que la propiedad de filtro existe
   if (filter in currentSearch) {
@@ -32,6 +33,20 @@ export function setCurrentSearch(filter, value ) {
     currentSearch[filter] = value;
   }
 };
+
+
+
+/**
+ * Funcion que comprueba si existe algun filtro relleno
+ * y devuelve un booleano
+ * True: filtro relleno
+ * False: filtro vacio
+ * @returns {Boolean}
+ */
+export function hasActiveFilters() {
+  const values = Object.values(currentSearch);
+  return values.some(e => e)
+}
 
 
 
@@ -145,10 +160,8 @@ export async function loadPage(page, shouldScroll = true) {
     );
 
     // A. Busqueda actual que no encuentra resultados
-    // Extraemos los valores en un Array
-    let values = Object.values(currentSearch);
     // Un campo del filtro relleno && error 404
-    if (values.some(e => e) && error.status === 404) {
+    if (hasActiveFilters() && error.status === 404) {
       // Eliminar  skeletons
       resultsGrid.replaceChildren();
       // Añadir mensaje
