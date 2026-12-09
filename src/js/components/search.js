@@ -30,6 +30,52 @@ export function initSearch() {
   const clearButton = document.querySelector(".btn__clear");
   clearButton.onclick = clearInput;
 
+  // 5. Actualizamos estado del boton Clear
+  updateClearButton();
+
+
+
+  /**
+   * Funcion que actualiza un filtro de búsqueda y solicita
+   * la primera página de resultados.
+   *
+   * Cancela el temporizador y la petición anteriores para evitar
+   * búsquedas innecesarias. Aplica un debounce de 500 ms a los
+   * filtros de texto (name y species), mientras que los filtros
+   * desplegables (status y gender) se aplican inmediatamente.
+   *
+   * También actualiza el estado del botón Clear.
+   *
+   * @param {"name"|"status"|"gender"|"species"} nameFilter
+   *   Nombre del filtro que se desea actualizar.
+   * @param {string} valueFilter
+   *   Nuevo valor del filtro. Una cadena vacía elimina el filtro.
+   * @returns {void}
+   */
+  function updateFilter(nameFilter, valueFilter) {
+
+    // 1.Elimina el temporizador anterior si existiera
+    clearTimeout(timer); // Limpia ejecuciones anteriores
+
+    // 2. Cancela la peticion anterior en caso de existir
+    cancelActiveRequest();
+
+    // 3. Actualizar la variable en pageManager.js con el setter
+    setCurrentSearch(nameFilter, valueFilter);
+
+    // 4. Actualizar estado del Boton Clear
+    updateClearButton();
+
+    // 5. Activar carga de la pagina, con o sin debounce
+    if (nameFilter === "name" || nameFilter === "species") {
+      // Debounce para cargar la pagina
+      timer = setTimeout(loadPage, 500, 1, false);
+    } else {
+      // Carga de la pagina
+      loadPage(1,false);
+    };
+  };
+
 
 
   /**
