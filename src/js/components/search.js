@@ -53,6 +53,17 @@ export function initSearch() {
 
     // 5. Activamos carga de primera pagina
     loadPage(1, false);
+  };
 
-  }
-}
+
+
+  /**
+   * Funcion que habilita/deshabilita el boton Clear en funcion
+   * de si hay filtros activos o no.
+   * @returns {void}
+   */
+  function updateClearButton() {
+    clearButton.disabled = !hasActiveFilters();
+  };
+};
+
