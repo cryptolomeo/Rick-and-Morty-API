@@ -83,19 +83,20 @@ export function initSearch() {
    * @returns {void}
    */
   function clearInput () {
-    // 1. Comprobar si el buscador está vacío.
-    if (!searchInput.value) {
-      return
-    }
-
-    // 2. Cancelar el temporizador pendiente.
+    // 1. Cancelar el temporizador pendiente.
     clearTimeout(timer);
 
-    // 3. Vacia el input
-    searchInput.value = "";
+    // 2. Vacia los filtros
+    searchName.value = "";
+    searchStatus.selectedIndex = 0; // Selecciona la primera opción
+    searchGender.selectedIndex = 0; // Selecciona la primera opción
+    searchSpecies.value = "";
 
-    // 4. Usamos setter para vaciar variable de pageManager.js
-    setCurrentSearch("");
+    // 3. Borramos los valores del objeto currentSearch
+    resetSearch();
+
+    // 4. Actualizamos estado del boton Clear
+    updateClearButton();
 
     // 5. Activamos carga de primera pagina
     loadPage(1, false);
