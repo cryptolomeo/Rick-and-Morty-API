@@ -1,32 +1,57 @@
-import {setCurrentSearch, loadPage, cancelActiveRequest} from "../navigation/pageManager";
+import {setCurrentSearch, loadPage, cancelActiveRequest, resetSearch, hasActiveFilters} from "../navigation/pageManager";
 
 
 
 /**
- * Funcion que se encarga de registrar el evento en el input
+ * Funcion que se encarga de registrar los eventos de los filtros y
+ * dar funcionalidad al boton Clear
  * @returns {void}
  */
 export function initSearch() {
-  // 1. Seleccionar el input
-  const searchInput = document.getElementById("search-input");
 
-  // Declarar variable para conservarla entre pulsacion y pulsacion
+  // 1. Seleccionar el input
+  const searchName = document.getElementById("search-input");
+  const searchStatus = document.getElementById("search-status");
+  const searchGender = document.getElementById("search-gender");
+  const searchSpecies = document.getElementById("search-species");
+
+  // 2. Declarar variable para conservarla entre pulsacion y pulsacion
   let timer;
 
-  // 2. Escuchar el evento input
-  searchInput.addEventListener("input", (event) => {
-    // Obtener el texto
-    const text = event.target.value.trim()
-    // Setter que actualiza variable en pageManager.js
-    setCurrentSearch(text);
-    // Cancela peticion anterior, en el caso de existir
-    cancelActiveRequest();
-    // Temporizador para activar carga de la pagina
-    clearTimeout(timer); // Limpia ejecuciones anteriores
-    timer = setTimeout(loadPage, 500, 1, false);
+  // 3. Escuchar el evento
+  // A) Evento Name
+  searchName.addEventListener("input", (event) => {
+    // Obtener el nombre
+    const name = event.target.value.trim();
+    // Actualizar filtro
+    updateFilter("name", name);
   });
 
-  // 3. Seleccionamos boton Clear y añadimos funcion al boton
+  // B) Evento status
+  searchStatus.addEventListener("change", (event) => {
+    // Obtener el status
+    const status = event.target.value.trim();
+    // Actualizar filtro
+    updateFilter("status", status);
+  });
+
+  // C) Evento gender
+  searchGender.addEventListener("change", (event) => {
+    // Obtener el gender
+    const gender = event.target.value.trim();
+    // Actualizar filtro
+    updateFilter("gender", gender);
+  });
+
+  // D) Evento species
+  searchSpecies.addEventListener("input", (event) => {
+    // Obtener el species
+    const species = event.target.value.trim();
+    // Actualizar filtro
+    updateFilter("species", species);
+  });
+
+  // 4. Seleccionamos boton Clear y añadimos funcionalidad al boton
   const clearButton = document.querySelector(".btn__clear");
   clearButton.onclick = clearInput;
 
