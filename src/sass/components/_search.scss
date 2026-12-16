@@ -1,0 +1,116 @@
+.search {
+
+  &:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin: .8rem;
+  }
+
+  &__label {
+    font-size: 1rem;
+  }
+
+  &__field {
+    border: 1px solid var(--accent);
+    padding: .6rem 1rem;
+    border-radius: 8px;
+    color: var(--text);
+  }
+
+  &__field:focus {
+    // border    : 2px dashed var(--accent-2);
+    // padding: .6rem 1rem;
+    // border-radius: 8px;
+    outline-color: var(--accent-2);
+    background-color: var(--btn-muted-bg);
+  }
+
+  &__title {
+    padding: .8rem;
+    margin: 0;
+
+  }
+
+  &__buttons {
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: .8rem;
+
+  }
+
+  &__clear {
+    transition:
+      background-color .3s ease,
+      color .3s ease,
+      scale .15s ease;
+  }
+
+  &__expand {
+    display: inline-flex;
+    align-items: center;
+    border: 2px dashed var(--accent);
+    padding: .6rem .4rem;
+    border-radius: 8px;
+    transition:
+      background-color .3s ease,
+      color .3s ease,
+      scale .15s ease;
+  }
+
+  &__icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 1em;
+    line-height: 1;
+  }
+
+  &__clear,
+  &__expand {
+    border: 2px dashed var(--accent);
+    padding: .6rem .6rem;
+    border-radius: 8px;
+
+    background-color: var(--btn-bg);
+    color: var(--bg);
+
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  &__clear:hover,
+  &__expand:hover {
+    scale: 1.03;
+  }
+
+  &__clear:active,
+  &__expand:active {
+    scale: 0.98;
+  }
+
+  &__separator {
+    display: flex;
+    align-items: center;
+    gap: 12px;      // espacio entre línea y texto
+    color: var(--accent);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+  }
+
+  &__separator::before,
+  &__separator::after {
+    content: "";
+    flex: 1;        // cada línea ocupa el espacio sobrante
+    height: 1px;
+    background-color: var(--accent);
+  }
+}

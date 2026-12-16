@@ -52,11 +52,33 @@ export function initSearch() {
   });
 
   // 4. Seleccionamos boton Clear y añadimos funcionalidad al boton
-  const clearButton = document.querySelector(".btn__clear");
+  const clearButton = document.getElementById("btn-clear");
   clearButton.onclick = clearInput;
 
   // 5. Actualizamos estado del boton Clear
   updateClearButton();
+
+  // 6. Evento expandir/colapsar filtros
+  const buttonExpand = document.getElementById("btn-expand");
+  buttonExpand?.addEventListener('click', () => {
+    const elementsCollapsibles = document.querySelectorAll(".search__container > .is-collapsible");
+    const first = elementsCollapsibles[0];
+    const wasHidden = first?.hidden ?? false;;
+    // Invertir estado de la propiedad Hidden
+    elementsCollapsibles.forEach(e => {
+      e.hidden = !wasHidden;
+    });
+    const iconLeft = document.getElementById("icon-expand-left");
+    const iconRight = document.getElementById("icon-expand-right");
+    // Cambio visual del boton
+    if (wasHidden) {
+      iconLeft.textContent = "<";
+      iconRight.textContent = ">";
+    } else {
+      iconLeft.textContent = ">";
+      iconRight.textContent = "<";
+    }
+  });
 
 
 
