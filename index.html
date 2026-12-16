@@ -238,38 +238,52 @@
                 <h3 class="search__title">🝖 CHARACTERS FILTERS</h3>
 
                 <div class="search__container">
-                  <label for="search-input" class="search__label">
-                    <strong>&gt;</strong> Name:
-                  </label>
-                  <input class="search__field" type="text" id="search-input" placeholder="Search characters...">
 
-                  <label for="search-status" class="search__label is-collapsible" hidden>
-                    <strong>&gt;</strong> Status:
-                  </label>
-                  <select class="search__field is-collapsible" id="search-status" hidden>
-                    <option value="">All statuses</option>
-                    <option value="alive">Alive</option>
-                    <option value="dead">Dead</option>
-                    <option value="unknown">Unknown</option>
-                  </select>
+                  <div class="search__group search__group--name">
+                    <label for="search-input" class="search__label">
+                      <strong>&gt;</strong> Name:
+                    </label>
+                    <input class="search__field" type="text" id="search-input" placeholder="Search characters...">
+                  </div>
 
-                  <label for="search-gender" class="search__label is-collapsible" hidden>
-                    <strong>&gt;</strong> Gender:
-                  </label>
-                  <select class="search__field is-collapsible" id="search-gender" hidden>
-                    <option value="">All genders</option>
-                    <option value="female">Female</option>
-                    <option value="male">Male</option>
-                    <option value="genderless">Genderless</option>
-                    <option value="unknown">Unknown</option>
-                  </select>
 
-                  <label for="search-species" class="search__label is-collapsible" hidden>
-                    <strong>&gt;</strong> Species:
-                  </label>
-                  <input class="search__field is-collapsible" type="text" id="search-species" placeholder="Search by species..." hidden>
+                  <div class="search__group search__group--status is-collapsible"  hidden>
+                    <label for="search-status" class="search__label">
+                      <strong>&gt;</strong> Status:
+                    </label>
+                    <select class="search__field" id="search-status" >
+                      <option value="">All statuses</option>
+                      <option value="alive">Alive</option>
+                      <option value="dead">Dead</option>
+                      <option value="unknown">Unknown</option>
+                    </select>
+                  </div>
 
-                  <div class="search__buttons">
+
+                  <div class="search__group search__group--gender is-collapsible" hidden>
+                    <label for="search-gender" class="search__label" >
+                      <strong>&gt;</strong> Gender:
+                    </label>
+
+                    <select class="search__field" id="search-gender" >
+                      <option value="">All genders</option>
+                      <option value="female">Female</option>
+                      <option value="male">Male</option>
+                      <option value="genderless">Genderless</option>
+                      <option value="unknown">Unknown</option>
+                    </select>
+                  </div>
+
+
+                  <div class="search__group search__group--species is-collapsible" hidden>
+                    <label for="search-species" class="search__label" >
+                      <strong>&gt;</strong> Species:
+                    </label>
+
+                    <input class="search__field" type="text" id="search-species" placeholder="Search by species...">
+                  </div>
+
+                  <div class="search__group search__group--buttons">
                     <button class="btn search__clear" id="btn-clear" type="button">
                       <span>↻</span>
                       <span>Clear</span>
@@ -280,6 +294,7 @@
                       <span class="search__icon" id="icon-expand-right">&lt;</span>
                     </button>
                   </div>
+
                 </div>
 
                 <div class="search__separator">
