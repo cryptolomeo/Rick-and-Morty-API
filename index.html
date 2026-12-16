@@ -220,30 +220,61 @@
                 </div>
               </template>
 
-              <div class="search" hidden="true">
-                <input type="text" id="search-input" placeholder="Search characters...">
 
-                <select id="search-status">
-                  <option value="">All statuses</option>
-                  <option value="alive">Alive</option>
-                  <option value="dead">Dead</option>
-                  <option value="unknown">Unknown</option>
-                </select>
 
-                <select id="search-gender">
-                  <option value="">All genders</option>
-                  <option value="female">Female</option>
-                  <option value="male">Male</option>
-                  <option value="genderless">Genderless</option>
-                  <option value="unknown">Unknown</option>
-                </select>
+              <div class="search" hidden>
 
-                <input type="text" id="search-species" placeholder="Search by species...">
+                <h3 class="search__title">🝖 CHARACTERS FILTERS</h3>
 
-                <button class="btn btn__clear">
-                  <span>X</span>
-                  <span>Clear</span>
-                </button>
+                <div class="search__container">
+                  <label for="search-input" class="search__label">
+                    <strong>&gt;</strong> Name:
+                  </label>
+                  <input class="search__name" type="text" id="search-input" placeholder="Search characters...">
+
+                  <label for="search-status" class="search__label open" hidden>
+                    <strong>&gt;</strong> Status:
+                  </label>
+                  <select class="search__status open" id="search-status" hidden>
+                    <option value="">All statuses</option>
+                    <option value="alive">Alive</option>
+                    <option value="dead">Dead</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+
+                  <label for="search-gender" class="search__label open" hidden>
+                    <strong>&gt;</strong> Gender:
+                  </label>
+                  <select class="search__gender open" id="search-gender" hidden>
+                    <option value="">All genders</option>
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                    <option value="genderless">Genderless</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+
+                  <label for="search-species" class="search__label open" hidden>
+                    <strong>&gt;</strong> Species:
+                  </label>
+                  <input class="search__species open" type="text" id="search-species" placeholder="Search by species..." hidden>
+
+                  <div class="search__buttons">
+                    <button class="btn search__clear" id="btn-clear" type="button">
+                      <span>↻</span>
+                      <span>Clear</span>
+                    </button>
+
+                    <button class="search__expand" id="btn-expand" type="button">
+                      <span class="search__icon" id="btn-expand-left">&gt;</span>
+                      <span class="search__icon" id="btn-expand-right">&lt;</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="search__separator">
+                  <h3>RESULTS</h3>
+                </div>
+
               </div>
 
               <div class="explorer__results-grid" id="results-grid">
