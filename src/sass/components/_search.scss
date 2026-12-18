@@ -1,3 +1,5 @@
+@use "../abstracts/variables" as *;
+
 .search {
 
   &:not([hidden]) {
@@ -24,10 +26,8 @@
     color: var(--text);
   }
 
-  &__field:focus {
-    // border    : 2px dashed var(--accent-2);
-    // padding: .6rem 1rem;
-    // border-radius: 8px;
+  &__field:focus,
+  &__field:focus-visible {
     outline-color: var(--accent-2);
     background-color: var(--btn-muted-bg);
   }
@@ -38,19 +38,20 @@
 
   }
 
-  &__buttons {
+  &__group:not([hidden]):not(:last-child) {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+  }
+
+  &__group--buttons {
     display: flex;
     justify-content: space-evenly;
     margin-top: .8rem;
 
   }
 
-  &__clear {
-    transition:
-      background-color .3s ease,
-      color .3s ease,
-      scale .15s ease;
-  }
+  &__clear {}
 
   &__expand {
     display: inline-flex;
@@ -58,10 +59,7 @@
     border: 2px dashed var(--accent);
     padding: .6rem .4rem;
     border-radius: 8px;
-    transition:
-      background-color .3s ease,
-      color .3s ease,
-      scale .15s ease;
+
   }
 
   &__icon {
@@ -83,6 +81,11 @@
 
     font-size: 1rem;
     font-weight: 700;
+
+    transition:
+      background-color .3s ease,
+      color .3s ease,
+      scale .15s ease;
   }
 
   &__clear:hover,
@@ -113,4 +116,73 @@
     height: 1px;
     background-color: var(--accent);
   }
-}
+};
+
+@media (min-width:$bp-tablet) {
+  .search {
+    &__container {
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        'name name'
+        'status gender'
+        'species buttons';
+    }
+
+    &__container:not(:has(.is-collapsible:not([hidden]))) {
+      grid-template-areas: "name buttons";
+    }
+
+    &__group--name {
+      grid-area: name;
+    }
+
+    &__group--status {
+      grid-area: status;
+    }
+
+    &__group--gender {
+      grid-area: gender;
+    }
+
+    &__group--species {
+      grid-area: species;
+    }
+
+    &__group--buttons {
+      grid-area: buttons;
+      margin-top: 1.4rem;
+    }
+
+    &__group:not([hidden]):not(:last-child) {
+      gap: .3rem;
+    }
+
+    &__clear,
+    &__expand {
+      padding: .6rem 1rem
+    }
+  }
+};
+
+@media (min-width: $bp-tablet-horizontal) {
+  .search {
+
+
+    &__container {
+      grid-template-areas:
+        'name status'
+        'species gender'
+        '. buttons';
+    }
+
+    // Estilos cuando no hay filtros visibles
+    &__container:not(:has(.is-collapsible:not([hidden]))) {
+      grid-template-areas: "name buttons";
+    }
+
+    &__group:not([hidden]):not(:last-child) {
+      gap: .3rem;
+    }
+  }
+};
